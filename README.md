@@ -1,8 +1,8 @@
 # 3d-prints
 
-自分で設計して 3D プリンターで作ったものの置き場です。何を作ったか忘れないように、1 作品 1 フォルダで残します。
+3D プリンターで作ったものの置き場です。自分で設計したものと、ライセンス上載せてよい人のモデル（出どころのリンクつき）を置きます。何を作ったか忘れないように、1 作品 1 フォルダで残します。
 
-Things I designed and printed myself — one folder per object.
+Things I printed — my own designs and openly licensed models, with links to the originals.
 
 ## プリンター
 
@@ -15,9 +15,10 @@ Things I designed and printed myself — one folder per object.
 
 ## 作ったもの
 
-| 日付 | 名前 | フォルダ | ひとこと |
-| --- | --- | --- | --- |
-| | | | |
+| 日付 | 名前 | フォルダ | 出どころ | ひとこと |
+| --- | --- | --- | --- | --- |
+| 2023-11-29 | 電池ケース（ビールケース型）AA・AAA | [2023-11-battery-crate](2023-11-battery-crate/) | [Printables 173788](https://www.printables.com/model/173788)・CAD-Guy・CC0 | 単 3・単 4 を立てて入れる。各 6 回印刷 |
+| 2025-12-25 | マイクラのブタとクリーパー | [2025-12-minecraft-pig-creeper](2025-12-minecraft-pig-creeper/) | [Printables 114839](https://www.printables.com/model/114839)・cieldeb・CC BY-NC-SA ／ [96048](https://www.printables.com/model/96048)・sokol・CC BY-NC | 置き物。STL は置かずリンクだけ |
 
 ## フォルダの作り方
 
