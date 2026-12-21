@@ -15,10 +15,10 @@ Things I printed — my own designs and openly licensed models, with links to th
 
 ## 作ったもの
 
-| 日付 | 名前 | フォルダ | 出どころ | ひとこと |
+| 写真 | 日付 | 名前 | 出どころ | ひとこと |
 | --- | --- | --- | --- | --- |
-| 2023-11-29 | 電池ケース（ビールケース型）AA・AAA | [2023-11-battery-crate](2023-11-battery-crate/) | [Printables 173788](https://www.printables.com/model/173788)・CAD-Guy・CC0 | 単 3・単 4 を立てて入れる。各 6 回印刷 |
-| 2025-12-25 | マイクラのブタとクリーパー | [2025-12-minecraft-pig-creeper](2025-12-minecraft-pig-creeper/) | [Printables 114839](https://www.printables.com/model/114839)・cieldeb・CC BY-NC-SA ／ [96048](https://www.printables.com/model/96048)・sokol・CC BY-NC | 置き物。STL は置かずリンクだけ |
+| <a href="2023-11-battery-crate/"><img src="2023-11-battery-crate/photos/aa-aaa.jpg" width="140" alt="電池ケース"></a> | 2023-11-29 | [電池ケース（ビールケース型）AA・AAA](2023-11-battery-crate/) | [Printables 173788](https://www.printables.com/model/173788)・CAD-Guy・CC0 | 単 3・単 4 を立てて入れる。各 6 回印刷 |
+| <a href="2025-12-minecraft-pig-creeper/"><img src="2025-12-minecraft-pig-creeper/photos/creeper-pig.jpg" width="140" alt="ブタとクリーパー"></a> | 2025-12-25 | [マイクラのブタとクリーパー](2025-12-minecraft-pig-creeper/) | [Printables 114839](https://www.printables.com/model/114839)・cieldeb・CC BY-NC-SA ／ [96048](https://www.printables.com/model/96048)・sokol・CC BY-NC | 置き物。STL は置かずリンクだけ |
 
 ## フォルダの作り方
 
@@ -32,7 +32,7 @@ Things I printed — my own designs and openly licensed models, with links to th
 └── photos/        仕上がりの写真
 ```
 
-出来上がったら、上の「作ったもの」の表に 1 行足します。
+出来上がったら、上の「作ったもの」の表に写真つきで 1 行足します。
 
 ## ここに置かないもの
 
