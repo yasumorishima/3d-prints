@@ -19,4 +19,4 @@ AA・AAA とも 2023-11〜2024-05 に 6 回ずつ印刷。
 
 ## 写真
 
-![AA（左）と AAA（右）](photos/aa-aaa.jpg)
+![AAA（左手前）と AA（右奥）](photos/aa-aaa.jpg)
