@@ -31,6 +31,10 @@ Things I printed — my own designs and openly licensed models, with links to th
 | <a href="2025-12-minecraft-ender-dragon/"><img src="2025-12-minecraft-ender-dragon/photos/ender-dragon.jpg" width="140" alt="エンダードラゴン"></a> | 2025-12-31 | [マイクラのエンダードラゴン](2025-12-minecraft-ender-dragon/) | [Printables 630159](https://www.printables.com/model/630159)・Jakub Bardoun・CC0 | 羽根なし（失敗か破損かは不明） |
 | <a href="2026-01-picture-frame-stand/"><img src="2026-01-picture-frame-stand/photos/stand.jpg" width="140" alt="写真立てのスタンド"></a> | 2026-01-03 | [写真立てのスタンド](2026-01-picture-frame-stand/) | [Printables 290540](https://www.printables.com/model/290540)・Bernie・CC0 | A 字型。PLA レッド |
 | <a href="2026-02-raspberry-pi-stand/"><img src="2026-02-raspberry-pi-stand/photos/raspberry-pi-stand.jpg" width="140" alt="Raspberry Pi スタンド"></a> | 2026-02-27 | [Raspberry Pi スタンド](2026-02-raspberry-pi-stand/) | [Printables 390391](https://www.printables.com/model/390391)・Ilan Kushnir・CC0 | Gridfinity の土台 |
+| <a href="2026-12-mitsumedon/"><img src="2026-12-mitsumedon/look.png" width="140" alt="ミツメドンの完成予想図"></a> | 2026-12-22（設計） | [ミツメドン](2026-12-mitsumedon/) | 自分の設計・CC BY | 首と腕が動く三つ目のモンスター。**まだ印刷していない**（画像は完成予想図） |
+| <a href="2026-12-block-plane/"><img src="2026-12-block-plane/look.png" width="140" alt="ブロック飛行機の完成予想図"></a> | 2026-12-22（設計） | [ブロック飛行機](2026-12-block-plane/) | 自分の設計・CC BY | プロペラと車輪が回り、ミツメドンが乗る。**まだ印刷していない**（画像は完成予想図） |
+| <a href="2026-12-pukagon-boat/"><img src="2026-12-pukagon-boat/look.png" width="140" alt="プカゴン号の完成予想図"></a> | 2026-12-22（設計） | [プカゴン号](2026-12-pukagon-boat/) | 自分の設計・CC BY | お風呂に浮かぶ船。**まだ印刷していない**（画像は完成予想図） |
+| <a href="2026-12-mitsumedon-bookend/"><img src="2026-12-mitsumedon-bookend/look.png" width="140" alt="本を押すミツメドンの本立ての完成予想図"></a> | 2026-12-22（設計） | [本を押すミツメドンの本立て](2026-12-mitsumedon-bookend/) | 自分の設計・CC BY | 棚の左端用。**まだ印刷していない**（画像は完成予想図） |
 
 ## フォルダの作り方
 
