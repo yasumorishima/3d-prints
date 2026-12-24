@@ -35,6 +35,7 @@ Things I printed — my own designs and openly licensed models, with links to th
 | <a href="works/2026-12-block-plane/"><img src="works/2026-12-block-plane/look.png" width="140" alt="ブロック飛行機の完成予想図"></a> | 2026-12-22（設計） | [ブロック飛行機](works/2026-12-block-plane/) | 自分の設計・CC BY | プロペラと車輪が回り、ミツメドンが乗る。**まだ印刷していない**（画像は完成予想図） |
 | <a href="works/2026-12-pukagon-boat/"><img src="works/2026-12-pukagon-boat/look.png" width="140" alt="プカゴン号の完成予想図"></a> | 2026-12-22（設計） | [プカゴン号](works/2026-12-pukagon-boat/) | 自分の設計・CC BY | お風呂に浮かぶ船。**まだ印刷していない**（画像は完成予想図） |
 | <a href="works/2026-12-mitsumedon-bookend/"><img src="works/2026-12-mitsumedon-bookend/look.png" width="140" alt="本を押すミツメドンの本立ての完成予想図"></a> | 2026-12-22（設計） | [本を押すミツメドンの本立て](works/2026-12-mitsumedon-bookend/) | 自分の設計・CC BY | 棚の左端用。**まだ印刷していない**（画像は完成予想図） |
+| <a href="works/2026-12-yokohama-stadium/"><img src="works/2026-12-yokohama-stadium/look.png" width="140" alt="横浜スタジアムの模型の完成予想図"></a> | 2026-12-24（設計） | [横浜スタジアムの模型](works/2026-12-yokohama-stadium/) | 自分の設計・CC BY（地図データ © OpenStreetMap contributors） | 約 1/1626 の飾り。**まだ印刷していない**（画像は完成予想図） |
 
 ## フォルダの作り方
 
