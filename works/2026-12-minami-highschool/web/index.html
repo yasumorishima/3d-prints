@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>南高の 3D 模型</title>
+<meta name="claude:search" content="横浜市立南高校の校舎・体育館・グラウンド・野球場を、測量データと航空写真から起こした 3D 模型。指やマウスで回し、ボタンで野球場や校舎へ近づく。ジオラマ風の見た目。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7ed,#1a1410);--ink:light-dark(#1a1a1a,#ece8e2);--dim:light-dark(#5f5a55,#b0a89e);--accent:light-dark(#7b2234,#d08090);--card:light-dark(#fff,#2a2520);--on:light-dark(#fff,#1a1410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 32px}
+h1{font:700 clamp(28px,5vw,44px)/1.15 "Shippori Mincho","Hiragino Mincho ProN",serif;color:var(--accent);margin:0 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+#stage{position:relative;height:clamp(300px,min(62vw,66vh),720px);overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}
+.tag{position:absolute;left:0;top:0;pointer-events:none;background:#fffdf8;color:#4a1420;border:1px solid #7b2234;border-radius:4px;padding:1px 7px;font-size:13px;line-height:1.5;white-space:nowrap;transition:opacity .2s}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}
+button:hover{background:var(--accent);color:var(--on)}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+small{display:block;font-size:13px;color:var(--dim)}
+@media(max-width:600px){.tag{font-size:12px;padding:0 5px}}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body><main>
+<h1>横浜市立南高校</h1><p>横になぞると回ります。二本指か「近づく」で大きくなります。</p>
+<div id="stage"><div id="msg">模型を読み込んでいます…</div></div>
+<nav><button id="b-all" data-v="all">全体</button><button id="b-field" data-v="field">野球場</button><button id="b-school" data-v="school">校舎</button><button id="b-gate" data-v="gate">入口</button><button id="b-top" data-v="top">真上から</button><button id="b-in" data-z="0.75">近づく</button><button id="b-out" data-z="1.33">離れる</button></nav>
+<small>建物の高さと形は測量データと航空写真からの推定で、窓の細かい形と、野球場の外野・校庭・テニスコートのネットの高さは仮のものです。<br>出典：3D都市モデル PLATEAU（国土交通省・横浜市 2024年度）を加工、国土地理院 標高タイル・全国最新写真（シームレス）を加工、© OpenStreetMap contributors（ODbL）</small>
+</main><script type="module">
+const msg=document.getElementById('msg');
+try{
+const THREE=await import('three'),{OrbitControls}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js'),{mountSchool}=await import('./viewer.js');
+const data=await (await fetch('./campus-data.json')).json(),v=mountSchool(THREE,OrbitControls,document.getElementById('stage'),data);msg.remove();window.__v=v;
+document.querySelector('nav').addEventListener('click',e=>{const d=e.target.dataset;if(d.v)v.go(d.v);if(d.z)v.zoom(+d.z)});
+}catch(e){msg.textContent='模型を表示できませんでした。ページを読み込み直してください。';console.error(e)}
+</script></body></html>

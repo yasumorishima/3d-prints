@@ -17,6 +17,7 @@ Things I printed — my own designs and openly licensed models, with links to th
 
 | 写真 | 日付 | 名前 | 出どころ | ひとこと |
 | --- | --- | --- | --- | --- |
+| <a href="works/2026-12-minami-highschool/"><img src="works/2026-12-minami-highschool/look.png" width="140" alt="横浜市立南高校の 3D 模型"></a> | 2026-12-26（設計） | [横浜市立南高校の 3D 模型](works/2026-12-minami-highschool/) | 自分の設計・CC BY（3D都市モデル（Project PLATEAU）横浜市（国土交通省）・国土地理院のデータを加工・地図データ © OpenStreetMap contributors） | 画面で回して見る用。**印刷用ではない** |
 | <a href="works/2026-12-yokohama-stadium/"><img src="works/2026-12-yokohama-stadium/look.png" width="140" alt="横浜スタジアム 2026 の模型の完成予想図"></a> | 2026-12-24（設計） | [横浜スタジアム 2026 の模型](works/2026-12-yokohama-stadium/) | 自分の設計・CC BY（3D都市モデル（Project PLATEAU）横浜市（国土交通省）を加工・地図データ © OpenStreetMap contributors） | 約 1/1672 の飾り。スコアボードが大きくなる前の、2026 年の姿。1 周つながる 2 階の通路・スロープ、横浜公園の広場と木など、球場の周りつき。**まだ印刷していない**（画像は完成予想図） |
 | <a href="works/2026-12-mitsumedon-bookend/"><img src="works/2026-12-mitsumedon-bookend/photos/bookend.jpg" width="140" alt="本を押すミツメドンの本立て"></a> | 2026-12-24 | [本を押すミツメドンの本立て](works/2026-12-mitsumedon-bookend/) | 自分の設計・CC BY | 棚の左端用。PLA 黒 |
 | <a href="works/2026-12-pukagon-boat/"><img src="works/2026-12-pukagon-boat/look.png" width="140" alt="プカゴン号の完成予想図"></a> | 2026-12-22（設計） | [プカゴン号](works/2026-12-pukagon-boat/) | 自分の設計・CC BY | お風呂に浮かぶ船。**まだ印刷していない**（画像は完成予想図） |
