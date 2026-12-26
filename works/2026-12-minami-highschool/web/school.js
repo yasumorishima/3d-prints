@@ -14,17 +14,19 @@ export function buildSchool(THREE, data) {
   const rail = (a, b, sg) => { const d = unit(a, b); return (s, w) => [a[0] + d[0] * s + sg * d[1] * w, a[1] + d[1] * s - sg * d[0] * w]; };
   const S1 = rail(E1, A1, -1), S3 = rail(E3, A3, 1), SB = rail(A3, A1, 1), K1 = rail(E1, C1, 1), K3 = rail(E3, C3, -1);
   const LW = unit(E1, A1)[2], LB = unit(A3, A1)[2], L1 = unit(E1, C1)[2], L3 = unit(E3, C3)[2];
+  const near = (f, L, u, v) => { const o = f(0, 0), d = f(1, 0), n = f(0, 1), x = u - o[0], y = v - o[1]; return [x * (d[0] - o[0]) + y * (d[1] - o[1]), x * (n[0] - o[0]) + y * (n[1] - o[1])]; };
   // レフトポールの脇の階段。校庭（東西の道の隅）から野球場の角へ下りる。ST は s=下りる向き、w=北向き（航空写真・空撮・測量の標高から）
   const TOP = [66.5, 91.9], FOOT = [77.3, 96.0], ST = rail(TOP, FOOT, -1), LS = unit(TOP, FOOT)[2], YT = 7.15, stairY = (s) => YT + (F0 - YT) * Math.min(1, Math.max(0, s / LS));
+  const bank = (s, w) => { const t = Math.min(1, Math.max(0, (-w - 1.4) / 5)); return (stairY(s) + 0.25) * (1 - t) + YT * t; };
   const endK3 = (w) => { const a = ST(0, -1.2), b = ST(1, -1.2), f = (s) => { const q = K3(s, w); return (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]); }; return -f(0) / (f(1) - f(0)); };
+  const yEnd = (w) => { const [s] = near(ST, LS, ...K3(endK3(w), w)); return stairY(s) + 0.28; };
   const END = [L3 - 2.8, endK3(2.9), endK3(5.7)];
   const inPoly = (p, u, v) => { let q = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > v) !== (p[j][1] > v) && u < (p[j][0] - p[i][0]) * (v - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) q = !q; return q; };
   const FIELD = [A3, A1, E1, C1, [189, 32], [183, 50], [175, 66], [163, 79], [150, 88], [135, 94], [118, 96.5], C3, E3];
   const pits = [FIELD, ...[[S1, LW], [S3, LW], [SB, LB], [K1, L1], [K3, L3]].map(([f, L]) => [f(-0.5, 0), f(L + 0.5, 0), f(L + 0.5, 3.7), f(-0.5, 3.7)]), ...[S1, S3].map((f) => [f(-0.4, 0), f(9.2, 0), f(9.2, 5.3), f(-0.4, 5.3)])];
   const rims = [[S1, LW], [S3, LW], [SB, LB], [K1, L1], [K3, L3]];
-  const near = (f, L, u, v) => { const o = f(0, 0), d = f(1, 0), n = f(0, 1), x = u - o[0], y = v - o[1]; return [x * (d[0] - o[0]) + y * (d[1] - o[1]), x * (n[0] - o[0]) + y * (n[1] - o[1])]; };
   const ground = (u, v) => {
-    const h = raw(u, v); { const [s, w] = near(ST, LS, u, v); if (s > -0.2 && s < LS + 3 && Math.abs(w) < 1.6) return Math.min(h, stairY(s + 0.8) - 0.6 + (s > LS ? 0.6 : 0)); if (s > 0 && s < LS + 1 && w > -4 && w < 0 && u < 74.6) return Math.max(h, 7.1); } if (u < 70 || u > 202 || v < -22 || v > 100) return h;
+    const h = raw(u, v); { const [s, w] = near(ST, LS, u, v); if (s > -0.2 && s < LS + 3 && Math.abs(w) < 1.6) return Math.min(h, stairY(s + 0.8) - 0.6 + (s > LS ? 0.6 : 0)); if (s > -0.2 && s < LS + 1 && w > -7 && w < 0 && near(K3, L3, u, v)[1] > -0.5) return near(K3, L3, u, v)[1] > 5.2 ? bank(s, w) - 0.12 : Math.min(h, F0); } if (u < 70 || u > 202 || v < -22 || v > 100) return h;
     for (const p of pits) if (inPoly(p, u, v)) return Math.min(h, F0);
     for (const [f, L] of rims) { const [s, w] = near(f, L, u, v); if (w > 0 && w < (L > 40 ? 5.6 : 7.6) && s > -0.5 && s < L + (L > 40 ? 0.5 : 4)) return L > 40 ? 7.1 : Math.min(h, 6.7); }
     let m = h; for (const [f, L] of rims) { const [s, w] = near(f, L, u, v); if (s > -3 && s < L + 3 && w > 0 && w < 10) m = Math.max(m, raw(...f(s, 10))); }
@@ -67,7 +69,7 @@ export function buildSchool(THREE, data) {
     // グラウンド
     const main = [[-57, 90.5], [75.5, 95], [80.5, 60], [82, 24], [-88, 24], [-88.5, 28]];
     fill(main, '#bfbbb2');
-    fill([[52, 93.5], [75, 94.5], [76, 68]], '#b9ab7a');
+    fill([[52, 93.5], [75, 94.5], [76, 68]], '#b9ab7a'); fill([[58, 95.6], [60, 93.6], [63.8, 91.4], [66.2, 89], [70, 86.5], [75, 85], [75, 95], [70, 96.8]], '#9da56c');
     line([[-57.5, 89], [-84, 42], [-86.5, 31]], '#c4826a', 3);
     fill([[-83.5, 42.5], [-78.5, 39.5], [-84, 30], [-89, 33]], '#58c3ae');
     line([[-53, 86], [53, 86], [53, 34], [-53, 34]], '#d2cec4', 0.3, true);
@@ -204,16 +206,16 @@ export function buildSchool(THREE, data) {
     chain.push([f(0, 0.12), f(LW, 0.12)]);
     // 外野側の、斜めの青い石積み
     const [g, L] = one ? [K1, L1] : [K3, L3], n = 24, P = (s, w, y) => { const q = g(s, w); return [q[0], y, -q[1]]; };
-    for (let i = 0; i < n; i++) { const a = L * i / n, b = L * (i + 1) / n, ya = 7.15, yb = 7.15, e = one ? [L, L, L] : END, A = e.map((x) => x * i / n), Z = e.map((x) => x * (i + 1) / n), t = [P(A[0], 0, F0 - 0.5), P(Z[0], 0, F0 - 0.5), P(Z[1], 2.9, yb + 0.15), P(A[1], 2.9, ya + 0.15)], u = [P(A[1], 2.9, ya + 0.15), P(Z[1], 2.9, yb + 0.15), P(Z[2], 5.7, yb + 0.12), P(A[2], 5.7, ya + 0.12)];
+    for (let i = 0; i < n; i++) { const a = L * i / n, b = L * (i + 1) / n, ya = 7.15, yb = 7.15, e = one ? [L, L, L] : END, A = e.map((x) => x * i / n), Z = e.map((x) => x * (i + 1) / n), f = (y, w, k) => (one || k < n - 2 ? y : y + (yEnd(w) - y) * (k - n + 2) / 2), t = [P(A[0], 0, F0 - 0.5), P(Z[0], 0, F0 - 0.5), P(Z[1], 2.9, f(yb + 0.15, 2.9, i + 1)), P(A[1], 2.9, f(ya + 0.15, 2.9, i))], u = [t[3], t[2], P(Z[2], 5.7, f(yb + 0.12, 5.7, i + 1)), P(A[2], 5.7, f(ya + 0.12, 5.7, i))]; if (!one) { const d = (q) => [q[0], q[1] - 2.2, q[2]]; quad('cap', u[2], u[3], d(u[3]), d(u[2])); quad('cap', u[3], u[2], d(u[2]), d(u[3])); }
       if (one) { quad('stone', ...t, (b - a) / 2.4, 2); quad('cap', ...u); } else { quad('stone', t[1], t[0], t[3], t[2], (b - a) / 2.4, 2); quad('cap', u[1], u[0], u[3], u[2]); } }
   }
   // レフトポールの脇の階段
   { const n = 26, P = (s, w, y) => { const q = ST(s, w); return [q[0], y, -q[1]]; }, both = (k, a, b, c, d) => { quad(k, a, b, c, d); quad(k, d, c, b, a); };
     for (let k = 0; k < n; k++) block('step', 'step', seg(ST, LS * k / n, LS * (k + 1) / n, -1.2, 1.2), stairY(LS * k / n) - 1.1, YT - (YT - F0) * (k + 1) / n + 0.02), block('gate', 'gate', seg(ST, LS * (k + 1) / n - 0.09, LS * (k + 1) / n + 0.005, -1.19, 1.19), YT - (YT - F0) * (k + 1) / n - 0.05, YT - (YT - F0) * (k + 1) / n + 0.035);
     // 北側の壁は角まで高く、その先で下がる。南側の壁は斜めの石積みの端につながる
-    block('blue', 'pave', seg(ST, -0.2, LS + 0.3, 1.2, 1.45), F0 - 0.8, YT + 0.55); block('blue', 'pave', seg(ST, -0.2, 9.6, -1.45, -1.2), F0 - 0.8, YT + 0.13); block('step', 'step', seg(ST, -0.2, 9.2, -2.9, -1.45), YT - 1.6, YT + 0.06); block('step', 'step', seg(ST, -1.4, 0, -2.9, 1.45), YT - 0.8, YT + 0.04);
+    block('blue', 'pave', seg(ST, -0.2, LS + 0.3, 1.2, 1.45), F0 - 0.8, YT + 0.55); { const m = 12; for (let k = 0; k < m; k++) { const a = LS * k / m, b = LS * (k + 1) / m, ya = stairY(a) + 0.3, yb = stairY(b) + 0.3; both('blue', P(a, -1.2, F0 - 1), P(b, -1.2, F0 - 1), P(b, -1.2, yb), P(a, -1.2, ya)); both('blue', P(a, -1.45, F0 - 1), P(b, -1.45, F0 - 1), P(b, -1.45, yb), P(a, -1.45, ya)); quad('white', P(a, -1.45, ya), P(b, -1.45, yb), P(b, -1.2, yb), P(a, -1.2, ya)); } const c = LS; both('blue', P(c, -1.45, F0 - 1), P(c, -1.2, F0 - 1), P(c, -1.2, F0 + 0.3), P(c, -1.45, F0 + 0.3)); }
     const N = ST(LS + 0.3, 1.32), X = [88, 98], V = (q, y) => [q[0], y, -q[1]]; both('blue', V(N, F0 - 0.8), V(X, F0 - 0.8), V(X, 4.1), V(N, YT + 0.5));
-    const a = K3(END[0], 0), b = K3(END[1], 2.9); both('blue', V(b, F0 - 0.8), V(a, F0 - 0.8), V(a, F0), V(b, YT + 0.15)); }
+    const a = K3(END[0], 0), b = K3(END[1], 2.9); both('blue', V(b, F0 - 0.8), V(a, F0 - 0.8), V(a, F0), V(b, yEnd(2.9))); }
   // バックネットの下の壁と段、放送席の小屋（緑の屋根）
   block('blue', 'step', seg(SB, 0, LB, 0, 1.6), F0 - 0.6, DK); for (let s = 0.1; s < LB - 0.3; s += 1.4) block('pad', 'pad', seg(SB, s, Math.min(LB - 0.05, s + 1.33), -0.16, 0.05), F0 + 0.1, DK - 0.35);
   block('step', 'step', seg(SB, -1, LB + 1, 1.6, 4.75), F0, DK + 0.38); for (let k = 0; k < 3; k++) for (const [a, b] of [[-0.6 - k * 0.4, 3], [11.2, LB + 0.6 + k * 0.4]]) block('bench', 'bench', seg(SB, a, b, 1.95 + k * 1.05, 2.32 + k * 1.05), DK + 0.68 + k * 0.38, DK + 0.8 + k * 0.38);
@@ -274,13 +276,13 @@ export function buildSchool(THREE, data) {
   for (const p of chain) { net(p, 1.9, 0, { base: DK, step: 2, pole: gp, r: 0.28, mat: chainMat }); const [a, b] = p, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / L * 0.04, (b[0] - a[0]) / L * 0.04]; rail2.push([[a[0] + n[0], a[1] + n[1]], [b[0] + n[0], b[1] + n[1]], [b[0] - n[0], b[1] - n[1]], [a[0] - n[0], a[1] - n[1]]]); }
   const FN = [S3(30, 6), S3(30, 0.5), S3(LW, 0.5), SB(LB, 0.5), S1(30, 0.5), S1(30, 6)]; net(FN, 0, 18.3, { base: DK, step: 4.5, pole: silver, r: 0.8 }); bar(FN, 18.3, silver);
   for (const f of [S1, S3]) { const q = [f(30, 6), f(0, 6)]; net(q, 0, 17.7, { base: DK, step: 6, pole: silver, r: 0.7 }); bar(q, 17.7, silver); }
-  for (const [g, L] of [[K1, L1], [K3, L3]]) { const q = [g(0, 4.4), g(g === K3 ? endK3(4.4) - 0.8 : L, 4.4)]; net(q, 0, 17, { base: 7.1, step: 8, pole: gp, r: 0.8 }); bar(q, 17, gp); } net([K1(0, 3.1), K1(L1, 3.1)], 1.6, 0, { base: 7.2, step: 3, pole: gp, r: 0.35, mat: chainMat }); bar([K1(0, 3.1), K1(L1, 3.1)], 8.8, gp, 0.7);
+  for (const [g, L] of [[K1, L1], [K3, L3]]) { const q = [g(0, 4.4), g(g === K3 ? endK3(4.4) - 5 : L, 4.4)]; net(q, 0, 17, { base: 7.1, step: 8, pole: gp, r: 0.8 }); bar(q, 17, gp); } net([K1(0, 3.1), K1(L1, 3.1)], 1.6, 0, { base: 7.2, step: 3, pole: gp, r: 0.35, mat: chainMat }); bar([K1(0, 3.1), K1(L1, 3.1)], 8.8, gp, 0.7);
   for (const p of rail2) { const g = new THREE.BufferGeometry(), o = []; const s = bags.tmp; bags.tmp = undefined; block('tmp', 'tmp', p, DK + 1.86, DK + 1.96); g.setAttribute('position', new THREE.Float32BufferAttribute(bags.tmp.p, 3)); g.computeVertexNormals(); delete bags.tmp; add(g, mats.green); }
   // 階段の囲い
   for (const f of [S1, S3]) net([f(9.2, 4.7), f(0, 4.7), f(0, 0.2)], 1.6, 0, { base: DK + 0.9, step: 3, pole: gp });
   // 外野：緑の幕と、高さ約 14 m の柱
   const OF = [ST(LS + 0.4, 1.3), [80.6, 95.7], [118, 97.3], [127.2, 96.1], [140.7, 92.9], [151, 88.7], [164, 79.6], [176, 66.3], [184, 50.3], [190, 32], C1]; net(OF, 14, 0, { step: 9.5, pole: gp }); net(OF, 3.8, 0, { step: 9.5, pole: gp, mat: screen }); bar(OF, F0 + 7, 0xf4f6f4, 1.3); bar(OF, F0 + 14, gp);
-  net([[-79, 21], [-99, 23], [-99, 44], [-97.5, 51], [-86, 64], [-69, 79], [-61, 92], [69, 96.4], [76.6, 98]], 8, 0, { step: 7, pole: 0x8fa35a }); net([[-86, 64], [-69, 79], [-61, 92], [69, 96.4], [76.6, 98]], 2.3, 0, { step: 7, mat: screen, pole: 0x8fa35a }); net([[-104, 20], [-108, 39], [-106, 48], [-101, 62], [-89, 79]], 2);
+  net([[-79, 21], [-99, 23], [-99, 44], [-97.5, 51], [-86, 64], [-69, 79], [-61, 92], [69, 96.4], [76.6, 98]], 8, 0, { step: 7, pole: 0x8fa35a }); net([[-86, 64], [-69, 79], [-61, 92], [54, 94.8], [59.5, 93.3], [63.5, 91.2], [66, 88.9]], 2.3, 0, { step: 7, mat: screen, pole: 0x8fa35a }); net([[-104, 20], [-108, 39], [-106, 48], [-101, 62], [-89, 79]], 2);
   net([[130, -41.5], [197, -41.5], [197, -80], [130, -80], [130, -41.5]], 4); net([[149, -1], [149, -37], [193, -37], [192, 6], [169.5, 5], [169.5, -37]], 4); net([[149, -1], [169.5, 0]], 4);
   net([[-104, 14], [-104, -5]], 1.8);
   { const o = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.12, 0.12), std({}), bars.length), m = new THREE.Matrix4(), q = new THREE.Quaternion(), k = new THREE.Color(); bars.forEach(([a, b, y, col, z], i) => { const dx = b[0] - a[0], dz = a[1] - b[1]; m.compose(new THREE.Vector3((a[0] + b[0]) / 2, y, -(a[1] + b[1]) / 2), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(-dz, dx)), new THREE.Vector3(Math.hypot(dx, dz), z, z)); o.setMatrixAt(i, m); o.setColorAt(i, k.set(col)); }); root.add(o); }
