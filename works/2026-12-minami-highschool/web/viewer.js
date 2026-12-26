@@ -4,12 +4,15 @@ export function mountSchool(THREE, OrbitControls, box, data) {
   const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.shadowMap.autoUpdate = false; ren.shadowMap.needsUpdate = true;
   ren.domElement.setAttribute('aria-label', '横浜市立南高校の 3D 模型'); ren.domElement.setAttribute('role', 'img'); box.prepend(ren.domElement);
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 5, 2500), { root, spots } = buildSchool(THREE, data); scene.add(root);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 5, 2500), { root, spots, bounds } = buildSchool(THREE, data); scene.add(root);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xcbb9a0, 1.7));
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.9); sun.position.set(-150, 260, 210); sun.target.position.set(45, 0, -20); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.5;
   Object.assign(sun.shadow.camera, { left: -215, right: 215, top: 190, bottom: -190, near: 10, far: 700 }); scene.add(sun, sun.target);
-  const ctl = new OrbitControls(cam, ren.domElement); ctl.enablePan = false; ctl.enableDamping = true; ctl.minDistance = 38; ctl.maxDistance = 1100; ctl.maxPolarAngle = 1.48;
+  const ctl = new OrbitControls(cam, ren.domElement); ctl.enablePan = true; ctl.screenSpacePanning = false; ctl.enableDamping = true; ctl.minDistance = 38; ctl.maxDistance = 1100; ctl.maxPolarAngle = 1.48;
   ctl.enableZoom = true; ren.domElement.style.touchAction = 'pan-y';
+  // 二本指（パソコンは右ボタン）でなぞると、見る場所が地面に沿ってずれる。模型の内側（ふちから 25 m）で止める
+  const keep = () => { const t = ctl.target, x = Math.min(bounds.u1 - 25, Math.max(bounds.u0 + 25, t.x)), z = Math.min(-bounds.v0 - 25, Math.max(25 - bounds.v1, t.z)); cam.position.x += x - t.x; cam.position.z += z - t.z; t.x = x; t.z = z; };
+  for (const t of ['touchstart', 'touchmove']) ren.domElement.addEventListener(t, (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
   // 画面の縦スクロールを邪魔しないよう、ホイールは Ctrl を押したときだけ
   ren.domElement.addEventListener('wheel', (e) => { if (!e.ctrlKey) e.stopImmediatePropagation(); }, { capture: true });
   const views = { all: [[46, 4, -8], [-0.32, 0.92], 1], field: [[112, 4, -12], [2.32, 1.08], 0.27], school: [[0, 12, 8], [-0.45, 1.05], 0.56], gate: [[88, 4, 74], [0.25, 0.95], 0.3], top: [[46, 4, -12], [0, 0.02], 0.92] };
@@ -21,7 +24,7 @@ export function mountSchool(THREE, OrbitControls, box, data) {
   const place = (k) => { const [t, [az, po], z] = views[k], d = Math.min(1090, fit() * z); return { t: new THREE.Vector3(...t), p: new THREE.Vector3().setFromSphericalCoords(d, po, az).add(new THREE.Vector3(...t)) }; };
   const draw = (now) => { raf = 0;
     if (fly) { const a = Math.min(1, (now - fly.t0) / 900), k = a * a * (3 - 2 * a); ctl.target.lerpVectors(fly.a.t, fly.b.t, k); cam.position.lerpVectors(fly.a.p, fly.b.p, k); if (a >= 1) fly = null; else ask(); }
-    ctl.update(); ren.render(scene, cam);
+    ctl.update(); keep(); cam.updateMatrixWorld(); ren.render(scene, cam);
     const w = box.clientWidth, h = box.clientHeight, used = [];
     for (const g of tags) { P.copy(g.at).project(cam); const x = (P.x + 1) / 2 * w, y = (1 - P.y) / 2 * h, r = g.name.length * 7 + 8; const hit = used.some((o) => Math.abs(o[0] - x) < o[2] + r && Math.abs(o[1] - y) < 23) || x < r || x > w - r || y < 16 || y > h - 60;
       g.e.style.opacity = hit ? 0 : 1; g.e.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; if (!hit) used.push([x, y, r]); } };
