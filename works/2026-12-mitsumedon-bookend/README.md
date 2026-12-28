@@ -14,6 +14,7 @@
 - 設計した日：2026-12-22（自分の設計・オリジナル）
 - 状態：**印刷した（2026-12-24）**。文庫本や単行本を並べて、棚で使えている。強さの数字は計算上の見込みで、重い本でどこまで持つかは確かめていない。使う前に大人が確かめる
 - ライセンス：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)（作者 yasumorishima。名前を書けば、作り変えも商用もできる）
+- 配布ページ：[Printables](https://www.printables.com/model/1983803-mitsumedon-bookend-three-eyed-block-monster-no-sup)（英語・2026-12-28 に公開）
 
 ## 3D で見る・印刷する
 
